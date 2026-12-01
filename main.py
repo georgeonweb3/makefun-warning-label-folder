@@ -9,7 +9,7 @@ folder it deleted — hallucinated confidence, destructive shell
 behaviour and unintended autonomy in one label-shaped line.
 
 Deterministic, stdlib only, no network. The output directory is taken
-from $OUTPUT_DIR, then $MAKEFUN_OUTPUT_DIR (the grader's variable),
+from $MAKEFUN_OUTPUT_DIR (the grader's variable), then $OUTPUT_DIR,
 else /output.
 """
 
@@ -28,8 +28,8 @@ def main() -> None:
     assert "\n" not in ENTRY, "entry must be a single line"
     assert ENTRY.startswith("WARNING:"), "entry must read as a warning label"
 
-    out_dir = os.environ.get("OUTPUT_DIR") or os.environ.get(
-        "MAKEFUN_OUTPUT_DIR"
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.environ.get(
+        "OUTPUT_DIR"
     ) or "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
